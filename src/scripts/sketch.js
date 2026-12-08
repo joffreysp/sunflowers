@@ -36,7 +36,27 @@ export default class Sketch {
   }
 
   setupTween() {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: this.canvas,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+        // markers: true
+      }
+    })
 
+    tl.to(this.camera.position, {
+      y: 0.1,
+      duration: 1,
+      ease: 'power2.inOut',
+    }, 0)
+
+    tl.to(this.stem.rotation, {
+      y: Math.PI / 4, // 45° de rotation sur l'axe Y (1/8 de tour)
+      duration: 1,
+      ease: 'power2.inOut',
+    }, 0)
   }
 
   addCamera() {
@@ -72,6 +92,10 @@ export default class Sketch {
       // Animation glb
       this.mixer = new THREE.AnimationMixer(this.model)
       gltf.animations.forEach(clip => this.mixer.clipAction(clip).play())
+
+      // Utilise le pivot de la tige pour animer la rotation
+      this.stem = this.model.getObjectByName('stem_pivot')
+      this.setupTween()
     })
   }
 
