@@ -61,7 +61,14 @@ export default class Sketch {
   }
 
   addModel() {
-    // À compléter
+    new GLTFLoader().load('/src/assets/model.glb', (gltf) => {
+      this.model = gltf.scene
+      this.scene.add(this.model)
+
+      this.model.rotation.set(0, -1.15, -0.08)
+      this.model.scale.setScalar(3)
+      this.model.position.set(0.5, -0.07, 0)
+    })
   }
 
   resize() {
