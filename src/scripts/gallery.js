@@ -39,8 +39,11 @@ export default class Gallery {
   }
 
   // Flip : les images passent de la grille aux miniatures, et inversement
+
   move(containers) {
-    // À compléter
+    const state = Flip.getState(this.images)
+    this.images.forEach((image, index) => containers[index].append(image))
+    Flip.from(state, { duration: 1.2, ease: 'expo.inOut', absolute: true, zIndex: 20, stagger: 0.025 })
   }
 
   // La grande image monte depuis le bas, par-dessus la précédente

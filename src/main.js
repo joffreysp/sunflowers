@@ -11,6 +11,7 @@ const lenis = new Lenis({
   wheelMultiplier: 1.4,
 })
 
+window.lenis = lenis
 
 document.fonts.ready.then(() => {
   new Menu()
