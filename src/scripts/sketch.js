@@ -68,6 +68,10 @@ export default class Sketch {
       this.model.rotation.set(0, -1.15, -0.08)
       this.model.scale.setScalar(3)
       this.model.position.set(0.5, -0.07, 0)
+
+      // Animation glb
+      this.mixer = new THREE.AnimationMixer(this.model)
+      gltf.animations.forEach(clip => this.mixer.clipAction(clip).play())
     })
   }
 
@@ -86,6 +90,7 @@ export default class Sketch {
   }
 
   update() {
-
+    if (!this.model) return
+    this.mixer.setTime(performance.now() / 1000)
   }
 }
